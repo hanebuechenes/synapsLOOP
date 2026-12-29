@@ -1,0 +1,14 @@
+[Unit]
+Description=synapsLOOP Control Bundle Worker
+After=network.target postgresql@17-main.service
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/synapsLOOP/config/synapsloop.env
+WorkingDirectory=/opt/synapsLOOP/src
+ExecStart=/opt/synapsLOOP/.venv/bin/python /opt/synapsLOOP/src/worker.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

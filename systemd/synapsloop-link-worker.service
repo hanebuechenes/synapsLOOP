@@ -1,0 +1,14 @@
+[Unit]
+Description=synapsLOOP Link & Interlock Worker
+After=network.target postgresql@17-main.service
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/synapsLOOP/config/synapsloop.env
+WorkingDirectory=/opt/synapsLOOP/src
+ExecStart=/opt/synapsLOOP/.venv/bin/python /opt/synapsLOOP/src/link_worker.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

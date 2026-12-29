@@ -1,0 +1,14 @@
+[Unit]
+Description=synapsLOOP Track Bundle Solver
+After=network.target postgresql@17-main.service
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/synapsLOOP/config/synapsloop.env
+WorkingDirectory=/opt/synapsLOOP/src
+ExecStart=/opt/synapsLOOP/.venv/bin/python /opt/synapsLOOP/src/bundle_solver.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

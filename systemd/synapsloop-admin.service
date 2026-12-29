@@ -1,0 +1,14 @@
+[Unit]
+Description=synapsLOOP AdminUI
+After=network.target postgresql@17-main.service
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/synapsLOOP/config/synapsloop.env
+WorkingDirectory=/opt/synapsLOOP/src
+ExecStart=/opt/synapsLOOP/.venv/bin/uvicorn admin_ui:app --host 127.0.0.1 --port 8098
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
